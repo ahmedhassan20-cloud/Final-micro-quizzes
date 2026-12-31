@@ -20,7 +20,7 @@
   --blue: #2563eb;
   --blue-soft: #eff6ff;
   --bg: #f8fafc;
-  --bg-page: #f1f5f9;
+  --bg-page: #f0f7f4;
   --card: #ffffff;
   --text: #0f172a;
   --muted: #475569;
@@ -56,9 +56,9 @@ body {
 
 /* Dismissible Tip Bar */
 .tip-bar {
-  background: #0f172a;
-  color: #e2e8f0;
-  border: 1px solid #334155;
+  background: #064e3b;
+  color: #ecfdf5;
+  border: 1px solid #047857;
   border-radius: 12px;
   padding: 10px 14px;
   margin-bottom: 12px;
@@ -85,7 +85,7 @@ body {
 
 /* Top Progress Dashboard */
 .top-header {
-  background: linear-gradient(135deg, var(--navy) 0%, #134e4a 100%);
+  background: linear-gradient(135deg, #064e3b 0%, #0f766e 52%, #10b981 100%);
   color: #fff;
   padding: 20px;
   border-radius: 18px;
@@ -144,6 +144,8 @@ body {
   color: #fff;
   border-color: rgba(255, 255, 255, 0.24);
 }
+.btn-home { background: #fef3c7; color: #78350f; border-color: #fde68a; }
+.btn-home:hover { background: #fde68a; }
 .btn-header:hover { background: rgba(255, 255, 255, 0.22); }
 
 .btn-primary { background: var(--teal); color: #fff; }
@@ -201,7 +203,7 @@ body {
 }
 
 .exam-mini-card {
-  background: rgba(15, 23, 42, 0.45);
+  background: rgba(6, 78, 59, 0.42);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 10px;
   padding: 10px 12px;
@@ -278,10 +280,10 @@ body {
 .mode-btn:hover { border-color: var(--teal); }
 
 .mode-btn.active {
-  background: #0f766e;
+  background: linear-gradient(135deg, #059669 0%, #0f766e 100%);
   color: #ffffff;
-  border-color: #0f766e;
-  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.28);
+  border-color: #059669;
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.28);
 }
 
 /* Dynamic Top Tabs */
@@ -312,10 +314,10 @@ body {
 .tab-btn:hover { border-color: var(--teal); background: #f8fafc; }
 
 .tab-btn.active {
-  background: #0f766e;
+  background: linear-gradient(135deg, #059669 0%, #0f766e 100%);
   color: #ffffff;
-  border-color: #0f766e;
-  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.22);
+  border-color: #059669;
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.24);
 }
 
 .tab-score-pill {
@@ -893,7 +895,7 @@ body {
   bottom: 24px;
   left: 50%;
   transform: translateX(-50%) translateY(24px);
-  background: var(--navy);
+  background: #064e3b;
   color: #fff;
   padding: 11px 22px;
   border-radius: 999px;
@@ -942,6 +944,7 @@ body {
         <div class="brand-sub">Prof. Abdel-Nasser El-Moghazy • Learn it, practice it, ice it</div>
       </div>
       <div class="action-bar">
+        <a id="homeBackBtn" href="./index.html" class="btn btn-home" style="display:none;">🏠 الرجوع للرئيسية</a>
         <button class="btn btn-header" onclick="openRefModal()">الجدول المرجعي</button>
         <button class="btn btn-header" onclick="openTransferModal()">نقل التقدم</button>
         <button class="btn btn-header" onclick="openResetModal()">إعادة المحاولة</button>
@@ -1136,119 +1139,119 @@ const EXAMS = {
       // 30 MCQ × 0.5 = 15
       { id:'e1_q1', num:1, type:'mcq', marks:0.5, diff:'Easy', reason:'Direct Recall',
         stem:'Dry heat sterilization kills microorganisms primarily by:',
-        options:['Coagulation of structural proteins','Oxidation of microbial proteins','Formation of thymine dimers','Alkylation of nucleic acids'],
-        ans:1, exp:'Dry heat destroys microbes via oxidation of microbial proteins, whereas moist heat acts by protein coagulation and denaturation.' },
+        options:['Formation of thymine dimers','Coagulation of structural proteins','Alkylation of nucleic acids','Oxidation of microbial proteins'],
+        ans:3, exp:'Dry heat destroys microbes via oxidation of microbial proteins, whereas moist heat acts by protein coagulation and denaturation.' },
       { id:'e1_q2', num:2, type:'mcq', marks:0.5, diff:'Easy', reason:'Direct Recall',
         stem:'Which standard hot air oven cycle is officially used at 170°C?',
-        options:['30 minutes','60 minutes','90 minutes','120 minutes'],
-        ans:1, exp:'Standard hot air oven cycles are 160°C for 2 hours, 170°C for 1 hour (60 min), and 180°C for 30 minutes.' },
+        options:['60 minutes','120 minutes','30 minutes','90 minutes'],
+        ans:0, exp:'Standard hot air oven cycles are 160°C for 2 hours, 170°C for 1 hour (60 min), and 180°C for 30 minutes.' },
       { id:'e1_q3', num:3, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
         stem:'In an infrared (IR) conveyor belt oven, glassware and instruments reach approximately 180°C for:',
-        options:['5 minutes','17 minutes','30 minutes','60 minutes'],
+        options:['30 minutes','17 minutes','60 minutes','5 minutes'],
         ans:1, exp:'Infrared radiation is absorbed and converted to heat, exposing items to about 180°C for 17 minutes.' },
       { id:'e1_q4', num:4, type:'mcq', marks:0.5, diff:'Medium', reason:'Application & Analysis',
         stem:'Before dry heat sterilization, washed and rinsed laboratory glassware should be dried at:',
-        options:['37°C','56°C','65°C','100°C'],
-        ans:2, exp:'Glassware is washed in hot water with detergent, rinsed well, and dried at 65°C prior to dry heat sterilization.' },
+        options:['37°C','65°C','56°C','100°C'],
+        ans:1, exp:'Glassware is washed in hot water with detergent, rinsed well, and dried at 65°C prior to dry heat sterilization.' },
       { id:'e1_q5', num:5, type:'mcq', marks:0.5, diff:'Medium', reason:'Deduction & Inference',
         stem:'Which of the following pharmaceutical items is BEST sterilized by dry heat rather than autoclaving?',
-        options:['Nutrient broth','Surgical cotton gowns','Soft paraffin ointment base and talc dusting powder','Plastic disposable syringes'],
-        ans:2, exp:'Oils, waxes, paraffin, and anhydrous powders cannot be penetrated by steam and are damaged by moisture, making dry heat ideal.' },
+        options:['Soft paraffin ointment base and talc dusting powder','Surgical cotton gowns','Plastic disposable syringes','Nutrient broth'],
+        ans:0, exp:'Oils, waxes, paraffin, and anhydrous powders cannot be penetrated by steam and are damaged by moisture, making dry heat ideal.' },
       { id:'e1_q6', num:6, type:'mcq', marks:0.5, diff:'Hard', reason:'Deduction & Inference',
         stem:'A unique advantage of high-temperature dry heat sterilization over standard moist-heat autoclaving is its ability to:',
-        options:['Sterilize thermolabile plastics','Achieve depyrogenation by destroying bacterial endotoxins','Operate at lower temperatures in shorter cycles','Sterilize aqueous IV infusions'],
-        ans:1, exp:'High dry-heat temperatures effectively destroy heat-stable bacterial endotoxins (pyrogens), which standard moist-heat cycles cannot achieve as well.' },
+        options:['Sterilize aqueous IV infusions','Operate at lower temperatures in shorter cycles','Sterilize thermolabile plastics','Achieve depyrogenation by destroying bacterial endotoxins'],
+        ans:3, exp:'High dry-heat temperatures effectively destroy heat-stable bacterial endotoxins (pyrogens), which standard moist-heat cycles cannot achieve as well.' },
       { id:'e1_q7', num:7, type:'mcq', marks:0.5, diff:'Easy', reason:'Direct Recall',
         stem:'During moist heat sterilization, heated wet proteins undergo denaturation by releasing free:',
-        options:['Carboxyl (-COOH) groups','Sulfhydryl (-SH) groups','Phosphate groups','Methyl groups'],
-        ans:1, exp:'Wet proteins heated by moist heat release free -SH groups and form smaller peptide chains that recombine into abnormal complexes.' },
+        options:['Sulfhydryl (-SH) groups','Methyl groups','Carboxyl (-COOH) groups','Phosphate groups'],
+        ans:0, exp:'Wet proteins heated by moist heat release free -SH groups and form smaller peptide chains that recombine into abnormal complexes.' },
       { id:'e1_q8', num:8, type:'mcq', marks:0.5, diff:'Easy', reason:'Direct Recall',
         stem:'In the flash method of milk pasteurization, milk is heated at:',
-        options:['62°C for 30 minutes then cooled to 7°C','72°C for 15 seconds then rapidly cooled to 4°C','56°C for 1 hour','100°C for 5 minutes'],
-        ans:1, exp:'Flash pasteurization heats milk at 72°C for 15 seconds followed by rapid cooling to 4°C (holding method is 62°C for 30 min -> 7°C).' },
+        options:['62°C for 30 minutes then cooled to 7°C','56°C for 1 hour','72°C for 15 seconds then rapidly cooled to 4°C','100°C for 5 minutes'],
+        ans:2, exp:'Flash pasteurization heats milk at 72°C for 15 seconds followed by rapid cooling to 4°C (holding method is 62°C for 30 min -> 7°C).' },
       { id:'e1_q9', num:9, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
         stem:'Cholera vaccine is sterilized by moist heat below 100°C using:',
-        options:['55°C for 15 minutes','56°C for 1 hour','62°C for 30 minutes','72°C for 15 seconds'],
-        ans:1, exp:'Cholera vaccine is heated at 56°C for 1 hour (plague vaccine at 55°C for 15 min) to kill microbes without destroying antigenicity.' },
+        options:['72°C for 15 seconds','55°C for 15 minutes','56°C for 1 hour','62°C for 30 minutes'],
+        ans:2, exp:'Cholera vaccine is heated at 56°C for 1 hour (plague vaccine at 55°C for 15 min) to kill microbes without destroying antigenicity.' },
       { id:'e1_q10', num:10, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
         stem:'According to the British Pharmacopoeia (B.P.), the official autoclaving condition is:',
-        options:['121°C for 15 minutes','115–116°C for 30 minutes','100°C for 90 minutes','160°C for 2 hours'],
-        ans:1, exp:'B.P. specifies 115–116°C for 30 minutes, whereas U.S.P. specifies 121°C for 15 minutes.' },
+        options:['121°C for 15 minutes','100°C for 90 minutes','160°C for 2 hours','115–116°C for 30 minutes'],
+        ans:3, exp:'B.P. specifies 115–116°C for 30 minutes, whereas U.S.P. specifies 121°C for 15 minutes.' },
       { id:'e1_q11', num:11, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
         stem:'Which type of autoclave has an entry door on one side and an exit door on the other to separate clean and unclean areas in pharmaceutical facilities?',
-        options:['Benchtop autoclave','Gravity displacement tabletop unit','Double-door (pass-through) autoclave','Infrared conveyor sterilizer'],
-        ans:2, exp:'A double-door (pass-through) autoclave separates unclean loading zones from sterile cleanroom unloading zones.' },
+        options:['Benchtop autoclave','Gravity displacement tabletop unit','Infrared conveyor sterilizer','Double-door (pass-through) autoclave'],
+        ans:3, exp:'A double-door (pass-through) autoclave separates unclean loading zones from sterile cleanroom unloading zones.' },
       { id:'e1_q12', num:12, type:'mcq', marks:0.5, diff:'Hard', reason:'Deduction & Inference',
         stem:'If a bacterial species in a liquid suspension is completely killed when exposed to 75°C for 10 minutes (the lowest temperature achieving complete killing in 10 minutes), 75°C represents its:',
-        options:['Thermal Death Time (TDT)','Thermal Death Point (TDP)','Decimal Reduction Time','Sterility Assurance Level'],
-        ans:1, exp:'Thermal Death Point (TDP) is the lowest temperature that kills all bacteria in a liquid suspension in 10 minutes; TDT is the minimum time at a fixed temperature.' },
+        options:['Thermal Death Point (TDP)','Sterility Assurance Level','Thermal Death Time (TDT)','Decimal Reduction Time'],
+        ans:0, exp:'Thermal Death Point (TDP) is the lowest temperature that kills all bacteria in a liquid suspension in 10 minutes; TDT is the minimum time at a fixed temperature.' },
       { id:'e1_q13', num:13, type:'mcq', marks:0.5, diff:'Medium', reason:'Deduction & Inference',
         stem:'Which ranking correctly orders microbial sensitivity to radiation sterilization from MOST sensitive to MOST resistant?',
-        options:['Spores & viruses > moulds & yeasts > vegetative bacteria','Vegetative bacteria > moulds & yeasts > bacterial spores & viruses','Moulds & yeasts > vegetative bacteria > bacterial spores','Viruses > vegetative bacteria > spores'],
+        options:['Moulds & yeasts > vegetative bacteria > bacterial spores','Vegetative bacteria > moulds & yeasts > bacterial spores & viruses','Viruses > vegetative bacteria > spores','Spores & viruses > moulds & yeasts > vegetative bacteria'],
         ans:1, exp:'Vegetative bacteria are most sensitive to irradiation, followed by moulds and yeasts, while bacterial spores and viruses are most resistant.' },
       { id:'e1_q14', num:14, type:'mcq', marks:0.5, diff:'Easy', reason:'Direct Recall',
         stem:'The most commonly validated gamma radiation dose from a Cobalt-60 (60Co) source used to sterilize medical devices is:',
-        options:['5 kGy','15 kGy','25 kGy','50 kGy'],
+        options:['50 kGy','5 kGy','25 kGy','15 kGy'],
         ans:2, exp:'25 kGy (kilo-Gray) is the standard validated gamma irradiation dose for medical devices.' },
       { id:'e1_q15', num:15, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
         stem:'UV radiation exerts its direct lethal effect on microbial DNA primarily by inducing:',
-        options:['Alkylation of imino groups','Formation of covalent thymine dimers','Expulsion of orbital electrons','Protein cross-linking'],
-        ans:1, exp:'UV light causes covalent bonding between adjacent thymine bases (thymine dimers), inhibiting DNA replication.' },
+        options:['Expulsion of orbital electrons','Protein cross-linking','Alkylation of imino groups','Formation of covalent thymine dimers'],
+        ans:3, exp:'UV light causes covalent bonding between adjacent thymine bases (thymine dimers), inhibiting DNA replication.' },
       { id:'e1_q16', num:16, type:'mcq', marks:0.5, diff:'Medium', reason:'Application & Analysis',
         stem:'Which statement accurately describes an indirect bactericidal effect of UV radiation?',
-        options:['Generation of H2O2 and ozone (O3)','Elevation of load temperature to 180°C','Mechanical entrapment of microbes','Disruption of disulfide bonds via chlorine'],
+        options:['Generation of H2O2 and ozone (O3)','Disruption of disulfide bonds via chlorine','Elevation of load temperature to 180°C','Mechanical entrapment of microbes'],
         ans:0, exp:'Indirectly, UV radiation produces oxidizing agents including hydrogen peroxide (H2O2) and ozone (O3), which degrade DNA.' },
       { id:'e1_q17', num:17, type:'mcq', marks:0.5, diff:'Easy', reason:'Direct Recall',
         stem:'Which sterilization method physically removes contaminating microorganisms without killing them?',
-        options:['Gamma irradiation','Ethylene oxide gas','Filtration','Autoclaving'],
-        ans:2, exp:'Filtration is a mechanical removal method that retains microorganisms on/within the filter rather than killing them.' },
+        options:['Gamma irradiation','Filtration','Autoclaving','Ethylene oxide gas'],
+        ans:1, exp:'Filtration is a mechanical removal method that retains microorganisms on/within the filter rather than killing them.' },
       { id:'e1_q18', num:18, type:'mcq', marks:0.5, diff:'Hard', reason:'Deduction & Inference',
         stem:'Which bacterial filter is made of compressed asbestos blended with cellulose, imparts alkalinity to the filtrate, and may shed loose fibers?',
-        options:['Sintered ceramic candle','Sintered borosilicate glass filter','Fibrous pad filter','Nylon membrane filter'],
+        options:['Nylon membrane filter','Sintered borosilicate glass filter','Fibrous pad filter','Sintered ceramic candle'],
         ans:2, exp:'Fibrous pads (asbestos + cellulose) are suitable for viscous liquids and clog less, but shed fibers, impart alkalinity, and adsorb medicaments.' },
       { id:'e1_q19', num:19, type:'mcq', marks:0.5, diff:'Medium', reason:'Deduction & Inference',
         stem:'Unlike depth filters (ceramics, glass, fibrous pads), membrane filters retain bacteria because their pores are:',
-        options:['Larger than bacteria with sharp irregular turns','Smaller in diameter than the bacteria','Coated with bactericidal glutaraldehyde','Made of hollow porcelain cylinders'],
+        options:['Made of hollow porcelain cylinders','Smaller in diameter than the bacteria','Coated with bactericidal glutaraldehyde','Larger than bacteria with sharp irregular turns'],
         ans:1, exp:'Membrane filters (PVC, nylon) act as surface sieves with pores smaller than bacterial diameters, offering high flow rate and no drug adsorption.' },
       { id:'e1_q20', num:20, type:'mcq', marks:0.5, diff:'Easy', reason:'Direct Recall',
         stem:'Ethylene oxide gas kills microorganisms and spores primarily through:',
-        options:['Oxidation of cell lipids','Alkylation of -SH, -NH2, -OH, -COOH, and nucleic acid imino groups','Formation of thymine dimers','Coagulation by saturated steam'],
-        ans:1, exp:'Ethylene oxide is a cold gaseous alkylating agent active against proteins and nucleic acids.' },
+        options:['Formation of thymine dimers','Coagulation by saturated steam','Oxidation of cell lipids','Alkylation of -SH, -NH2, -OH, -COOH, and nucleic acid imino groups'],
+        ans:3, exp:'Ethylene oxide is a cold gaseous alkylating agent active against proteins and nucleic acids.' },
       { id:'e1_q21', num:21, type:'mcq', marks:0.5, diff:'Hard', reason:'Application & Analysis',
         stem:'Why is ethylene oxide mixed with CO2 during sterilization?',
-        options:['To enable penetration into crystalline solids','Because concentrations above 3% in air are highly flammable and explosive','To raise relative humidity to 70%','To neutralize its strong acidic pH'],
+        options:['To raise relative humidity to 70%','Because concentrations above 3% in air are highly flammable and explosive','To neutralize its strong acidic pH','To enable penetration into crystalline solids'],
         ans:1, exp:'Ethylene oxide at >3% in air is highly flammable and explosive, so it is diluted with CO2 (and it still cannot penetrate crystals).' },
       { id:'e1_q22', num:22, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
         stem:'For optimal room fumigation with formaldehyde gas, the recommended relative humidity and temperature are approximately:',
-        options:['20% RH and 37°C','70% RH and 22°C','95% RH and 56°C','40% RH and 100°C'],
-        ans:1, exp:'Formaldehyde gas works best at ~70% relative humidity (60–80% over 3–5 h) and ~22°C.' },
+        options:['70% RH and 22°C','40% RH and 100°C','95% RH and 56°C','20% RH and 37°C'],
+        ans:0, exp:'Formaldehyde gas works best at ~70% relative humidity (60–80% over 3–5 h) and ~22°C.' },
       { id:'e1_q23', num:23, type:'mcq', marks:0.5, diff:'Easy', reason:'Direct Recall',
         stem:'Which liquid chemical sterilant (1%–2% solution) acts as a strong protein cross-linker to sterilize heat-sensitive endoscopes and bronchoscopes?',
-        options:['70% isopropyl alcohol','Glutaraldehyde','Sodium benzoate','Benzalkonium chloride'],
-        ans:1, exp:'Immersion in 1–2% glutaraldehyde solution sterilizes delicate lensed instruments like endoscopes, bronchoscopes, and dialysis equipment.' },
+        options:['Benzalkonium chloride','70% isopropyl alcohol','Glutaraldehyde','Sodium benzoate'],
+        ans:2, exp:'Immersion in 1–2% glutaraldehyde solution sterilizes delicate lensed instruments like endoscopes, bronchoscopes, and dialysis equipment.' },
       { id:'e1_q24', num:24, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
         stem:'Which physical indicator method is specifically used to monitor the integrity and performance of sterilizing membrane filters?',
-        options:['Thermocouples','Dosimeter','Hygrometer','Bubble point pressure technique'],
+        options:['Dosimeter','Hygrometer','Thermocouples','Bubble point pressure technique'],
         ans:3, exp:'Filtration validation uses the bubble point pressure technique alongside flow rate and filter integrity checks.' },
       { id:'e1_q25', num:25, type:'mcq', marks:0.5, diff:'Hard', reason:'Direct Recall',
         stem:'In autoclave chemical validation, a sealed witness tube containing benzoic acid verifies that the temperature reached:',
-        options:['100°C','115°C','121°C','160°C'],
-        ans:2, exp:'Witness tubes contain solids melting at target sterilization temperatures: acetanilide for 115°C and benzoic acid for 121°C.' },
+        options:['121°C','100°C','115°C','160°C'],
+        ans:0, exp:'Witness tubes contain solids melting at target sterilization temperatures: acetanilide for 115°C and benzoic acid for 121°C.' },
       { id:'e1_q26', num:26, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
         stem:'Browne\'s tube indicates successful steam sterilization at 121°C for 15 minutes when its heat-sensitive dye changes color from:',
-        options:['Purple to yellow','White to brown','Red to green','Beige to black'],
-        ans:2, exp:'Browne\'s tube contains a red heat-sensitive dye that turns green after 121°C for 15 minutes.' },
+        options:['Red to green','Beige to black','Purple to yellow','White to brown'],
+        ans:0, exp:'Browne\'s tube contains a red heat-sensitive dye that turns green after 121°C for 15 minutes.' },
       { id:'e1_q27', num:27, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
         stem:'Which biological indicator organism is used to validate ionizing radiation sterilization?',
-        options:['Geobacillus stearothermophilus','Bacillus subtilis var. niger','Bacillus pumilus','Pseudomonas diminuta'],
+        options:['Bacillus subtilis var. niger','Pseudomonas diminuta','Bacillus pumilus','Geobacillus stearothermophilus'],
         ans:2, exp:'Spores of Bacillus pumilus (and Micrococcus radiodurans) are highly radiation-resistant and validate ionizing radiation sterilization.' },
       { id:'e1_q28', num:28, type:'mcq', marks:0.5, diff:'Hard', reason:'Application & Analysis',
         stem:'In a self-contained biological indicator (SCBI) containing modified Tryptic Soy Broth (TSB) with a pH indicator for steam sterilization, a transition from purple to yellow with turbidity after incubation signifies:',
-        options:['Sterilization succeeded and all spores were killed','Bacterial survival/growth — sterilization failed','The autoclave pressure gauge malfunctioned','Normal chemical confirmation of 121°C'],
-        ans:1, exp:'Purple-to-yellow transition and/or turbidity indicates viable G. stearothermophilus spore growth, meaning the sterilization cycle failed.' },
+        options:['Normal chemical confirmation of 121°C','The autoclave pressure gauge malfunctioned','Bacterial survival/growth — sterilization failed','Sterilization succeeded and all spores were killed'],
+        ans:2, exp:'Purple-to-yellow transition and/or turbidity indicates viable G. stearothermophilus spore growth, meaning the sterilization cycle failed.' },
       { id:'e1_q29', num:29, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
         stem:'During pharmacopoeial sterility testing, Trypticase Soya Broth (TSB) is incubated for 14 days primarily to detect:',
-        options:['Strictly anaerobic bacteria only','Fungi and highly aerobic bacteria such as Bacillus spp.','Endotoxins and pyrogens','Viruses and prions'],
+        options:['Strictly anaerobic bacteria only','Fungi and highly aerobic bacteria such as Bacillus spp.','Viruses and prions','Endotoxins and pyrogens'],
         ans:1, exp:'FTM detects aerobic and anaerobic bacteria, while TSB replaced Sabouraud\'s dextrose medium to detect fungi and highly aerobic bacteria (e.g., Bacillus spp.) over 14 days.' },
       { id:'e1_q30', num:30, type:'mcq', marks:0.5, diff:'Easy', reason:'Direct Recall',
         stem:'HEPA filters installed in pharmaceutical aseptic areas must achieve at least:',
@@ -1371,124 +1374,124 @@ const EXAMS = {
       // 30 MCQ × 0.5 = 15
       { id:'e2_q1', num:1, type:'mcq', marks:0.5, diff:'Easy', reason:'Direct Recall',
         stem:'Bacterial endotoxin is chemically a lipopolysaccharide (LPS) located in the outer membrane of:',
-        options:['Gram-positive bacteria only','Gram-negative bacteria','Yeasts and moulds','Enveloped viruses'],
-        ans:1, exp:'Endotoxin is LPS from the outer cell membrane of Gram-negative bacteria (e.g., E. coli, Pseudomonas, Klebsiella, Proteus, Enterobacter).' },
+        options:['Gram-negative bacteria','Enveloped viruses','Yeasts and moulds','Gram-positive bacteria only'],
+        ans:0, exp:'Endotoxin is LPS from the outer cell membrane of Gram-negative bacteria (e.g., E. coli, Pseudomonas, Klebsiella, Proteus, Enterobacter).' },
       { id:'e2_q2', num:2, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
         stem:'Which structural portion of Gram-negative lipopolysaccharide (LPS) is responsible for most of its biological/pyrogenic activities?',
-        options:['O-specific side chain','Core polysaccharide','Hydrophobic Lipid A','Peptidoglycan layer'],
-        ans:2, exp:'LPS has a hydrophilic antigenic polysaccharide chain and a hydrophobic Lipid A group responsible for its biological toxicity and pyrogenicity.' },
+        options:['Peptidoglycan layer','Core polysaccharide','O-specific side chain','Hydrophobic Lipid A'],
+        ans:3, exp:'LPS has a hydrophilic antigenic polysaccharide chain and a hydrophobic Lipid A group responsible for its biological toxicity and pyrogenicity.' },
       { id:'e2_q3', num:3, type:'mcq', marks:0.5, diff:'Medium', reason:'Deduction & Inference',
         stem:'Compared with the LAL assay, an advantage of the Rabbit Pyrogen Test (RPT) is that RPT:',
         options:['Requires no laboratory animals','Responds to both bacterial endotoxins and some non-endotoxin pyrogens','Gives exact quantitative yellow color readings','Uses amoebocytes from Atlantic horseshoe crabs'],
         ans:1, exp:'RPT measures rabbit temperature rise after IV ear-vein injection and detects both endotoxins and non-endotoxin pyrogens.' },
       { id:'e2_q4', num:4, type:'mcq', marks:0.5, diff:'Easy', reason:'Direct Recall',
         stem:'The LAL reagent used in endotoxin testing is extracted from the blood cells (amoebocytes) of:',
-        options:['New Zealand white rabbits','Limulus polyphemus (Atlantic horseshoe crab)','Bacillus stearothermophilus','Acremonium chrysogenum'],
-        ans:1, exp:'Limulus amoebocyte lysate (LAL) is extracted from Limulus polyphemus (while TAL comes from Asian Tachypleus crabs).' },
+        options:['Bacillus stearothermophilus','Acremonium chrysogenum','Limulus polyphemus (Atlantic horseshoe crab)','New Zealand white rabbits'],
+        ans:2, exp:'Limulus amoebocyte lysate (LAL) is extracted from Limulus polyphemus (while TAL comes from Asian Tachypleus crabs).' },
       { id:'e2_q5', num:5, type:'mcq', marks:0.5, diff:'Hard', reason:'Direct Recall',
         stem:'In the LAL gel-clot cascade, the endotoxin-activated clotting enzyme directly converts:',
-        options:['Proenzyme to Factor B','Coagulogen to coagulin','Factor C to LPS','Peptidoglycan to D-Ala'],
+        options:['Proenzyme to Factor B','Coagulogen to coagulin','Peptidoglycan to D-Ala','Factor C to LPS'],
         ans:1, exp:'Endotoxin converts proenzyme -> clotting enzyme, which cleaves coagulogen into coagulin that cross-links into a gel clot.' },
       { id:'e2_q6', num:6, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
         stem:'In the gel-clot LAL procedure, samples and controls are incubated with LAL reagent at:',
-        options:['25°C for 5 days','37°C for 60 minutes','56°C for 60 minutes','37°C for 14 days'],
-        ans:1, exp:'Gel-clot LAL samples are incubated at 37°C for 60 minutes, then tubes are inverted to check for a firm gel clot.' },
+        options:['25°C for 5 days','56°C for 60 minutes','37°C for 60 minutes','37°C for 14 days'],
+        ans:2, exp:'Gel-clot LAL samples are incubated at 37°C for 60 minutes, then tubes are inverted to check for a firm gel clot.' },
       { id:'e2_q7', num:7, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
         stem:'Which LAL assay variant is quantitative and produces a yellow color directly proportional to endotoxin concentration via Factor C activation?',
-        options:['Gel-clot method','Chromogenic LAL assay','Sham conditioning assay','Direct inoculation assay'],
+        options:['Sham conditioning assay','Chromogenic LAL assay','Direct inoculation assay','Gel-clot method'],
         ans:1, exp:'The chromogenic LAL assay activates clotting Factor C -> Factor B -> pro-clotting enzyme -> clotting enzyme -> yellow chromogenic substrate.' },
       { id:'e2_q8', num:8, type:'mcq', marks:0.5, diff:'Easy', reason:'Direct Recall',
         stem:'Which of the following antimicrobial agents is classified as bacteriostatic?',
-        options:['Amoxicillin','Ceftriaxone','Meropenem','Tetracycline'],
-        ans:3, exp:'Tetracyclines, macrolides, clindamycin, sulfonamides, linezolid, and chloramphenicol are bacteriostatic; penicillins, cephalosporins, and carbapenems are bactericidal.' },
+        options:['Meropenem','Ceftriaxone','Tetracycline','Amoxicillin'],
+        ans:2, exp:'Tetracyclines, macrolides, clindamycin, sulfonamides, linezolid, and chloramphenicol are bacteriostatic; penicillins, cephalosporins, and carbapenems are bactericidal.' },
       { id:'e2_q9', num:9, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
         stem:'Which antimicrobial agent is produced naturally by the fungus Acremonium chrysogenum (formerly Cephalosporium)?',
         options:['Streptomycin','Cephalosporins','Griseofulvin','Bacitracin'],
         ans:1, exp:'Fungi produce penicillins (Penicillium rubens/notatum), cephalosporins (Acremonium chrysogenum), and griseofulvin (Penicillium griseofulvum).' },
       { id:'e2_q10', num:10, type:'mcq', marks:0.5, diff:'Easy', reason:'Direct Recall',
         stem:'Which antimicrobial group is produced completely through chemical synthesis in a laboratory (synthetic)?',
-        options:['Penicillin G and Streptomycin','Sulfonamides and Fluoroquinolones','Amoxicillin and Methicillin','Erythromycin and Nystatin'],
-        ans:1, exp:'Sulfonamides and fluoroquinolones are fully synthetic; Penicillin G/streptomycin are natural; amoxicillin/methicillin are semi-synthetic.' },
+        options:['Penicillin G and Streptomycin','Amoxicillin and Methicillin','Erythromycin and Nystatin','Sulfonamides and Fluoroquinolones'],
+        ans:3, exp:'Sulfonamides and fluoroquinolones are fully synthetic; Penicillin G/streptomycin are natural; amoxicillin/methicillin are semi-synthetic.' },
       { id:'e2_q11', num:11, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
         stem:'The lethal enzymatic target of β-lactam antibiotics in bacterial cell wall synthesis is:',
         options:['DNA gyrase','Transpeptidase (Penicillin-Binding Proteins, PBPs)','Peptidyl transferase','RNA polymerase β-subunit'],
         ans:1, exp:'β-lactams bind PBPs (transpeptidase), blocking final peptidoglycan cross-linking and causing cell lysis.' },
       { id:'e2_q12', num:12, type:'mcq', marks:0.5, diff:'Hard', reason:'Deduction & Inference',
         stem:'How do penicillinase-resistant penicillins (such as oxacillin) resist destruction by Staphylococcus aureus penicillinase?',
-        options:['By lacking a β-lactam ring','By carrying a bulky chemical side chain that sterically blocks penicillinase binding','By inhibiting bacterial DNA gyrase','By containing clavulanic acid inside the molecule'],
-        ans:1, exp:'Oxacillin\'s bulky side chain sterically hinders penicillinase from binding and cleaving the β-lactam ring, treating MSSA.' },
+        options:['By carrying a bulky chemical side chain that sterically blocks penicillinase binding','By containing clavulanic acid inside the molecule','By inhibiting bacterial DNA gyrase','By lacking a β-lactam ring'],
+        ans:0, exp:'Oxacillin\'s bulky side chain sterically hinders penicillinase from binding and cleaving the β-lactam ring, treating MSSA.' },
       { id:'e2_q13', num:13, type:'mcq', marks:0.5, diff:'Medium', reason:'Application & Analysis',
         stem:'Replacing the amino group of ampicillin with a carboxyl group yields carbenicillin, enabling it to penetrate the outer membrane porins of:',
-        options:['Methicillin-resistant Staphylococcus aureus (MRSA)','Pseudomonas aeruginosa','Mycobacterium tuberculosis','Candida albicans'],
-        ans:1, exp:'Carbenicillin is an antipseudomonal carboxypenicillin whose carboxyl group allows porin entry in Pseudomonas aeruginosa.' },
+        options:['Methicillin-resistant Staphylococcus aureus (MRSA)','Mycobacterium tuberculosis','Pseudomonas aeruginosa','Candida albicans'],
+        ans:2, exp:'Carbenicillin is an antipseudomonal carboxypenicillin whose carboxyl group allows porin entry in Pseudomonas aeruginosa.' },
       { id:'e2_q14', num:14, type:'mcq', marks:0.5, diff:'Easy', reason:'Direct Recall',
         stem:'Which combination pairs a β-lactamase inhibitor with ampicillin (marketed as Unasyn)?',
-        options:['Clavulanic acid','Sulbactam','Cilastatin','Trimethoprim'],
-        ans:1, exp:'Sulbactam is combined with ampicillin (Unasyn/sultamicillin), while clavulanic acid is combined with amoxicillin (Augmentin).' },
+        options:['Sulbactam','Cilastatin','Clavulanic acid','Trimethoprim'],
+        ans:0, exp:'Sulbactam is combined with ampicillin (Unasyn/sultamicillin), while clavulanic acid is combined with amoxicillin (Augmentin).' },
       { id:'e2_q15', num:15, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
         stem:'Which cephalosporin is a 4th-generation agent combining strong Gram-positive activity (MSSA, streptococci) with potent anti-pseudomonal Gram-negative coverage?',
-        options:['Cefazolin','Cefoxitin','Ceftriaxone','Cefepime'],
+        options:['Cefoxitin','Ceftriaxone','Cefazolin','Cefepime'],
         ans:3, exp:'Cefepime (4th generation) combines the best of 1st and 3rd generations, covering both MSSA/streptococci and Pseudomonas aeruginosa.' },
       { id:'e2_q16', num:16, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
         stem:'Aztreonam (a monobactam) binds specifically to PBP3 and is clinically active ONLY against:',
-        options:['Gram-positive cocci including MRSA','Aerobic Gram-negative rods','Obligate anaerobic bacteria','Acid-fast mycobacteria'],
-        ans:1, exp:'Aztreonam targets PBP3 strictly in aerobic Gram-negative rods (including P. aeruginosa and Enterobacterales) and is stable to most β-lactamases.' },
+        options:['Obligate anaerobic bacteria','Gram-positive cocci including MRSA','Aerobic Gram-negative rods','Acid-fast mycobacteria'],
+        ans:2, exp:'Aztreonam targets PBP3 strictly in aerobic Gram-negative rods (including P. aeruginosa and Enterobacterales) and is stable to most β-lactamases.' },
       { id:'e2_q17', num:17, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
         stem:'Which antibiotic acts at an EARLY stage of cell wall synthesis as a cyclic analog of D-alanine to block formation of D-Ala-D-Ala building blocks in drug-resistant TB?',
-        options:['Vancomycin','Cycloserine','Polymyxin B','Imipenem'],
-        ans:1, exp:'Cycloserine competitively inhibits the two enzymes that build D-Ala-D-Ala (whereas vancomycin caps finished D-Ala-D-Ala ends).' },
+        options:['Cycloserine','Vancomycin','Polymyxin B','Imipenem'],
+        ans:0, exp:'Cycloserine competitively inhibits the two enzymes that build D-Ala-D-Ala (whereas vancomycin caps finished D-Ala-D-Ala ends).' },
       { id:'e2_q18', num:18, type:'mcq', marks:0.5, diff:'Hard', reason:'Deduction & Inference',
         stem:'Polymyxin B and colistin disrupt Gram-negative bacterial membranes by competitively displacing which divalent cations from membrane lipid phosphate groups?',
-        options:['Na+ and K+','Mg2+ and Ca2+','Fe2+ and Zn2+','Cu2+ and Hg2+'],
+        options:['Na+ and K+','Mg2+ and Ca2+','Cu2+ and Hg2+','Fe2+ and Zn2+'],
         ans:1, exp:'Polymyxins displace Mg2+ and Ca2+ from negatively charged phosphate groups on Gram-negative outer LPS and cytoplasmic phospholipids.' },
       { id:'e2_q19', num:19, type:'mcq', marks:0.5, diff:'Easy', reason:'Direct Recall',
         stem:'Tetracyclines inhibit bacterial protein synthesis by binding the 30S ribosomal subunit and:',
-        options:['Inhibiting peptidyl transferase','Blocking aminoacyl-tRNA attachment to the A site','Breaking DNA strands','Blocking RNA polymerase'],
-        ans:1, exp:'Tetracyclines bind the 30S subunit and block aminoacyl-tRNA from attaching to the A site on the mRNA-ribosome complex.' },
+        options:['Blocking aminoacyl-tRNA attachment to the A site','Inhibiting peptidyl transferase','Blocking RNA polymerase','Breaking DNA strands'],
+        ans:0, exp:'Tetracyclines bind the 30S subunit and block aminoacyl-tRNA from attaching to the A site on the mRNA-ribosome complex.' },
       { id:'e2_q20', num:20, type:'mcq', marks:0.5, diff:'Easy', reason:'Direct Recall',
         stem:'Which macrolide is classically used as a clinical alternative to penicillin in patients allergic to β-lactam antibiotics?',
-        options:['Gentamicin','Erythromycin','Streptomycin','Nalidixic acid'],
-        ans:1, exp:'Erythromycin (50S inhibitor) is clinically used in place of penicillin in patients with penicillin/β-lactam allergy.' },
+        options:['Gentamicin','Streptomycin','Nalidixic acid','Erythromycin'],
+        ans:3, exp:'Erythromycin (50S inhibitor) is clinically used in place of penicillin in patients with penicillin/β-lactam allergy.' },
       { id:'e2_q21', num:21, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
         stem:'Which fluoroquinolone generation adds broad anaerobic coverage on top of 3rd-generation Gram-positive, Gram-negative, and atypical activity?',
-        options:['1st generation (nalidixic acid)','2nd generation (ciprofloxacin)','3rd generation (levofloxacin)','4th generation (trovafloxacin)'],
-        ans:3, exp:'Per the lecture classification table, 4th-generation quinolones (trovafloxacin) provide broad anaerobic coverage in addition to 3rd-gen spectrum.' },
+        options:['4th generation (trovafloxacin)','2nd generation (ciprofloxacin)','3rd generation (levofloxacin)','1st generation (nalidixic acid)'],
+        ans:0, exp:'Per the lecture classification table, 4th-generation quinolones (trovafloxacin) provide broad anaerobic coverage in addition to 3rd-gen spectrum.' },
       { id:'e2_q22', num:22, type:'mcq', marks:0.5, diff:'Medium', reason:'Application & Analysis',
         stem:'Rifampicin is effective orally in tuberculous meningitis because it inhibits bacterial RNA polymerase β-subunit and:',
-        options:['Acts as a PABA analog','Penetrates well into cerebrospinal fluid (CSF)','Binds ergosterol in fungal membranes','Is completely unabsorbed from the GI tract'],
-        ans:1, exp:'Rifampicin is bactericidal against M. tuberculosis, active orally, and penetrates CSF effectively for tuberculous meningitis.' },
+        options:['Binds ergosterol in fungal membranes','Is completely unabsorbed from the GI tract','Penetrates well into cerebrospinal fluid (CSF)','Acts as a PABA analog'],
+        ans:2, exp:'Rifampicin is bactericidal against M. tuberculosis, active orally, and penetrates CSF effectively for tuberculous meningitis.' },
       { id:'e2_q23', num:23, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
         stem:'Combining sulfamethoxazole with trimethoprim (co-trimoxazole / Septrin) changes their antimicrobial effect from:',
-        options:['Bactericidal to bacteriostatic','Bacteriostatic to bactericidal','Narrow-spectrum to antifungal','Synergistic to antagonistic'],
-        ans:1, exp:'Individually bacteriostatic folic acid pathway inhibitors become synergistic and bactericidal when combined in co-trimoxazole.' },
+        options:['Synergistic to antagonistic','Bactericidal to bacteriostatic','Narrow-spectrum to antifungal','Bacteriostatic to bactericidal'],
+        ans:3, exp:'Individually bacteriostatic folic acid pathway inhibitors become synergistic and bactericidal when combined in co-trimoxazole.' },
       { id:'e2_q24', num:24, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
         stem:'Which statement about phenols and phenolics as disinfectants is CORRECT?',
-        options:['They are reliably sporicidal','Their activity increases when diluted','They are more active at acidic pH and reduced by organic matter','They are completely non-irritating to skin and tissues'],
-        ans:2, exp:'Phenols are rapidly bactericidal (not sporicidal), more active at acid pH, reduced by dilution and organic matter, and toxic/damaging to tissues.' },
+        options:['They are more active at acidic pH and reduced by organic matter','Their activity increases when diluted','They are reliably sporicidal','They are completely non-irritating to skin and tissues'],
+        ans:0, exp:'Phenols are rapidly bactericidal (not sporicidal), more active at acid pH, reduced by dilution and organic matter, and toxic/damaging to tissues.' },
       { id:'e2_q25', num:25, type:'mcq', marks:0.5, diff:'Hard', reason:'Application & Analysis',
         stem:'Ethyl alcohol (70%) is normally not sporicidal, EXCEPT when formulated with:',
-        options:['70% isopropanol','1% HCl or H2SO4','Sodium benzoate','Zinc oxide'],
+        options:['Sodium benzoate','1% HCl or H2SO4','70% isopropanol','Zinc oxide'],
         ans:1, exp:'Pure/70% ethanol is not sporicidal, but ethyl alcohol containing 1% HCl or H2SO4 can be used as a sporicidal agent.' },
       { id:'e2_q26', num:26, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
         stem:'A 2% aqueous solution of glutaraldehyde is bactericidal, tuberculocidal, and virucidal in 10 minutes, and becomes sporicidal in:',
-        options:['15 minutes','30 minutes','3 to 10 hours','14 days'],
-        ans:2, exp:'2% glutaraldehyde kills bacteria/TB/viruses in 10 minutes and kills resistant bacterial spores in 3 to 10 hours.' },
+        options:['30 minutes','14 days','15 minutes','3 to 10 hours'],
+        ans:3, exp:'2% glutaraldehyde kills bacteria/TB/viruses in 10 minutes and kills resistant bacterial spores in 3 to 10 hours.' },
       { id:'e2_q27', num:27, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
         stem:'Which organic acid preservative acts as an efficient aerial bactericide when sprayed into an area to destroy airborne microorganisms?',
-        options:['Acetic acid','Propionic acid','Lactic acid','Sorbic acid'],
+        options:['Sorbic acid','Acetic acid','Lactic acid','Propionic acid'],
         ans:2, exp:'Lactic acid is an efficient aerial bactericide when sprayed; acetic preserves vegetables, propionic inhibits mold in baking/cheeses, sorbic preserves bakery/soft drinks.' },
       { id:'e2_q28', num:28, type:'mcq', marks:0.5, diff:'Easy', reason:'Direct Recall',
         stem:'Zidovudine treats and prevents HIV infection by potently inhibiting:',
-        options:['Viral DNA polymerase','Reverse transcriptase','Fungal ergosterol synthesis','Bacterial peptidyl transferase'],
+        options:['Bacterial peptidyl transferase','Reverse transcriptase','Viral DNA polymerase','Fungal ergosterol synthesis'],
         ans:1, exp:'Zidovudine blocks HIV reverse transcriptase, preventing viral genetic material copying.' },
       { id:'e2_q29', num:29, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
         stem:'Which antifungal disrupts fungal cell division rather than acting directly on ergosterol or RNA metabolism?',
-        options:['Amphotericin B','Nystatin','Flucytosine','Griseofulvin'],
+        options:['Flucytosine','Nystatin','Amphotericin B','Griseofulvin'],
         ans:3, exp:'Griseofulvin disrupts fungal cell division (amphotericin B/nystatin bind ergosterol; azoles block ergosterol synthesis; flucytosine inhibits RNA/protein metabolism).' },
       { id:'e2_q30', num:30, type:'mcq', marks:0.5, diff:'Hard', reason:'Deduction & Inference',
         stem:'In methicillin-resistant Staphylococcus aureus (MRSA), β-lactam resistance arises primarily from target-site modification via expression of:',
-        options:['Efflux pumps of the RND family','Modified PBP2a (PBP2\') with reduced β-lactam affinity','Aminoglycoside-modifying enzymes','Mutated DNA gyrase'],
-        ans:1, exp:'MRSA expresses modified PBP2a (PBP2\') transpeptidases that retain cell-wall catalytic function while showing reduced affinity for β-lactams.' },
+        options:['Modified PBP2a (PBP2\') with reduced β-lactam affinity','Efflux pumps of the RND family','Aminoglycoside-modifying enzymes','Mutated DNA gyrase'],
+        ans:0, exp:'MRSA expresses modified PBP2a (PBP2\') transpeptidases that retain cell-wall catalytic function while showing reduced affinity for β-lactams.' },
 
       // 15 T/F × 1 = 15
       { id:'e2_q31', num:31, type:'tf', marks:1, diff:'Easy', reason:'Direct Recall',
@@ -1610,120 +1613,120 @@ const EXAMS = {
         ans:1, exp:'Red heat heats flame-tolerant metal tools (loops, wires, forceps tips, spatulas) to redness in a Bunsen flame.' },
       { id:'e3_q2', num:2, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
         stem:'The shortest standard hot air oven sterilization cycle requires:',
-        options:['160°C for 2 hours','170°C for 1 hour','180°C for 30 minutes','121°C for 15 minutes'],
-        ans:2, exp:'At 180°C, the standard hot air oven cycle is 30 minutes (versus 1h at 170°C and 2h at 160°C).' },
+        options:['121°C for 15 minutes','180°C for 30 minutes','170°C for 1 hour','160°C for 2 hours'],
+        ans:1, exp:'At 180°C, the standard hot air oven cycle is 30 minutes (versus 1h at 170°C and 2h at 160°C).' },
       { id:'e3_q3', num:3, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
         stem:'Plague vaccine is sterilized by moist heat below 100°C at:',
-        options:['55°C for 15 minutes','56°C for 1 hour','62°C for 30 minutes','72°C for 15 seconds'],
-        ans:0, exp:'Plague vaccine is heated at 55°C for 15 minutes (cholera vaccine at 56°C for 1 hour) to preserve antigenicity.' },
+        options:['62°C for 30 minutes','56°C for 1 hour','72°C for 15 seconds','55°C for 15 minutes'],
+        ans:3, exp:'Plague vaccine is heated at 55°C for 15 minutes (cholera vaccine at 56°C for 1 hour) to preserve antigenicity.' },
       { id:'e3_q4', num:4, type:'mcq', marks:0.5, diff:'Easy', reason:'Direct Recall',
         stem:'A single exposure to flowing live steam at 100°C inside a double-walled perforated box requires how long for sterilization by steaming?',
-        options:['15 minutes','30 minutes','60 minutes','90 minutes'],
-        ans:3, exp:'Single-exposure steaming is carried out at 100°C for 90 minutes (boiling is 30 min; drinking water boiling is 5 min).' },
+        options:['60 minutes','90 minutes','30 minutes','15 minutes'],
+        ans:1, exp:'Single-exposure steaming is carried out at 100°C for 90 minutes (boiling is 30 min; drinking water boiling is 5 min).' },
       { id:'e3_q5', num:5, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
         stem:'Which autoclave component prevents excess pressure build-up inside the vessel?',
-        options:['Trap','Safety valve','Cooling system','Perforated shelf'],
+        options:['Cooling system','Safety valve','Perforated shelf','Trap'],
         ans:1, exp:'The safety valve prevents hazardous excess pressure build-up; the trap removes air/condensate and the cooling system cools wastewater.' },
       { id:'e3_q6', num:6, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
         stem:'Which autoclave category typically has a compact 16–40 liter chamber and is the most common type in clinical and research labs?',
-        options:['Benchtop (tabletop) autoclave','Small-scale university autoclave (20–300 L)','Large-scale hospital autoclave (500–1500+ L)','Double-door pass-through sterilizer'],
-        ans:0, exp:'Benchtop (tabletop) autoclaves hold 16–40 L and are most common in clinical/research labs.' },
+        options:['Large-scale hospital autoclave (500–1500+ L)','Double-door pass-through sterilizer','Small-scale university autoclave (20–300 L)','Benchtop (tabletop) autoclave'],
+        ans:3, exp:'Benchtop (tabletop) autoclaves hold 16–40 L and are most common in clinical/research labs.' },
       { id:'e3_q7', num:7, type:'mcq', marks:0.5, diff:'Hard', reason:'Deduction & Inference',
         stem:'A pharmaceutical manufacturer wants a cold, continuous sterilization process that deeply penetrates sealed final packaging with zero chemical residues and no aeration required. The optimal choice is:',
-        options:['Hot air oven','UV radiation','Gamma irradiation (60Co)','Formaldehyde fumigation'],
-        ans:2, exp:'Gamma irradiation is a cold, continuous process with deep penetration through final sealed packaging and zero residuals or aeration time.' },
+        options:['UV radiation','Hot air oven','Formaldehyde fumigation','Gamma irradiation (60Co)'],
+        ans:3, exp:'Gamma irradiation is a cold, continuous process with deep penetration through final sealed packaging and zero residuals or aeration time.' },
       { id:'e3_q8', num:8, type:'mcq', marks:0.5, diff:'Medium', reason:'Application & Analysis',
         stem:'Prolonged unprotected human exposure to UV radiation used for surface/air disinfection carries the hazard of:',
-        options:['Residual toxic alkylating gas','Eye damage, skin burns, and skin cancer','High-pressure steam burns','Radioactive Cobalt-60 contamination'],
-        ans:1, exp:'UV light has poor penetration and can damage human eyes and cause skin burns and skin cancer upon prolonged exposure.' },
+        options:['High-pressure steam burns','Residual toxic alkylating gas','Eye damage, skin burns, and skin cancer','Radioactive Cobalt-60 contamination'],
+        ans:2, exp:'UV light has poor penetration and can damage human eyes and cause skin burns and skin cancer upon prolonged exposure.' },
       { id:'e3_q9', num:9, type:'mcq', marks:0.5, diff:'Hard', reason:'Deduction & Inference',
         stem:'Which bacterial filter consists of hollow porcelain cylinders (candles) closed at one end that trap microbes within long, irregular pores larger than bacterial diameter?',
-        options:['Membrane filters','Sintered ceramic filters','Sintered glass filters','Fibrous pads'],
-        ans:1, exp:'Sintered ceramic filters (porcelain candles) use tortuous depth pores larger than microbes; they are reusable/autoclavable but leak, adsorb drugs, and are hard to clean.' },
+        options:['Membrane filters','Sintered glass filters','Sintered ceramic filters','Fibrous pads'],
+        ans:2, exp:'Sintered ceramic filters (porcelain candles) use tortuous depth pores larger than microbes; they are reusable/autoclavable but leak, adsorb drugs, and are hard to clean.' },
       { id:'e3_q10', num:10, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
         stem:'Which chemical indicator uses paper strips coated with thermochromic ink that reveals the black word "Autoclaved" on a pale background after saturated steam exposure?',
-        options:['Browne\'s tube','Hour-glass','Klintex paper','Royce and Bowler\'s sachet'],
-        ans:2, exp:'Klintex paper loses its colored coating in saturated steam, displaying "Autoclaved" in black (paper strips display "STERILE").' },
+        options:['Klintex paper','Browne\'s tube','Hour-glass','Royce and Bowler\'s sachet'],
+        ans:0, exp:'Klintex paper loses its colored coating in saturated steam, displaying "Autoclaved" in black (paper strips display "STERILE").' },
       { id:'e3_q11', num:11, type:'mcq', marks:0.5, diff:'Hard', reason:'Direct Recall',
         stem:'Which chemical indicator specifically monitors and validates ethylene oxide (EtO) gas sterilization by changing color only when a lethal gas concentration threshold is absorbed?',
-        options:['Witness tube with acetanilide','Test tablet','Royce and Bowler\'s sachet','Browne\'s tube'],
+        options:['Browne\'s tube','Witness tube with acetanilide','Royce and Bowler\'s sachet','Test tablet'],
         ans:2, exp:'Royce and Bowler\'s sachet reacts quantitatively with penetrating EtO gas and changes color only when adequate lethal EtO exposure occurs.' },
       { id:'e3_q12', num:12, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
         stem:'Rapid-readout biological indicators detect active bacterial metabolism within 1–3 hours (or minutes) using:',
-        options:['Melting benzoic acid crystals','Specialized enzyme fluorescence technology','Manual colony counting on agar after 14 days','Bubble point pressure readings'],
-        ans:1, exp:'Rapid-readout BIs use enzyme fluorescence to deliver clearance in 1–3 hours versus 24–48 hours for standard SCBIs.' },
+        options:['Specialized enzyme fluorescence technology','Bubble point pressure readings','Melting benzoic acid crystals','Manual colony counting on agar after 14 days'],
+        ans:0, exp:'Rapid-readout BIs use enzyme fluorescence to deliver clearance in 1–3 hours versus 24–48 hours for standard SCBIs.' },
       { id:'e3_q13', num:13, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
         stem:'Which culture medium is used in pharmacopoeial sterility testing to detect BOTH aerobic and anaerobic bacteria?',
-        options:['Trypticase Soya Broth (TSB)','Fluid Thioglycolate Medium (FTM)','Sabouraud\'s dextrose broth','MacConkey agar'],
-        ans:1, exp:'FTM supports both aerobic and anaerobic bacteria, whereas TSB detects fungi and highly aerobic bacteria like Bacillus spp.' },
+        options:['Sabouraud\'s dextrose broth','MacConkey agar','Fluid Thioglycolate Medium (FTM)','Trypticase Soya Broth (TSB)'],
+        ans:2, exp:'FTM supports both aerobic and anaerobic bacteria, whereas TSB detects fungi and highly aerobic bacteria like Bacillus spp.' },
       { id:'e3_q14', num:14, type:'mcq', marks:0.5, diff:'Medium', reason:'Application & Analysis',
         stem:'Personnel microbiological monitoring inside an aseptic area is performed using which pair of methods?',
-        options:['Bubble point and dosimeter','Contact plate method and finger dab method','Gel-clot and chromogenic assay','Rabbit ear-vein and sham test'],
-        ans:1, exp:'Personal monitoring uses contact plates (chest, forehead, armpit, arm, footies) and the finger dab method (right and left hand fingers).' },
+        options:['Contact plate method and finger dab method','Gel-clot and chromogenic assay','Rabbit ear-vein and sham test','Bubble point and dosimeter'],
+        ans:0, exp:'Personal monitoring uses contact plates (chest, forehead, armpit, arm, footies) and the finger dab method (right and left hand fingers).' },
       { id:'e3_q15', num:15, type:'mcq', marks:0.5, diff:'Hard', reason:'Direct Recall',
         stem:'Which validated disinfectant is routinely used for surface sanitation in aseptic areas alongside rotated agents and H2O2/formaldehyde fogging?',
-        options:['70% Isopropyl Alcohol (IPA)','37% Formalin','2% Copper sulfate','Acetic acid'],
-        ans:0, exp:'Aseptic area sanitation uses validated disinfectants such as 70% IPA with rotation of disinfectants and periodic H2O2/formaldehyde fogging.' },
+        options:['Acetic acid','70% Isopropyl Alcohol (IPA)','2% Copper sulfate','37% Formalin'],
+        ans:1, exp:'Aseptic area sanitation uses validated disinfectants such as 70% IPA with rotation of disinfectants and periodic H2O2/formaldehyde fogging.' },
       { id:'e3_q16', num:16, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
         stem:'An alternative endotoxin lysate reagent (TAL) similar to LAL is extracted from which Asian horseshoe crab genus?',
-        options:['Limulus','Tachypleus','Pseudomonas','Geobacillus'],
-        ans:1, exp:'LAL is extracted from Atlantic Limulus polyphemus, whereas TAL comes from Asian Tachypleus species.' },
+        options:['Limulus','Geobacillus','Pseudomonas','Tachypleus'],
+        ans:3, exp:'LAL is extracted from Atlantic Limulus polyphemus, whereas TAL comes from Asian Tachypleus species.' },
       { id:'e3_q17', num:17, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
         stem:'Which preliminary step in the Rabbit Pyrogen Test familiarizes rabbits with handling and temperature recording without any injection?',
-        options:['Main product test','Sham conditioning','Chromogenic activation','Media fill simulation'],
-        ans:1, exp:'Preliminary sham conditioning involves handling and recording control temperatures with no injection prior to the main IV ear-vein product test.' },
+        options:['Media fill simulation','Main product test','Sham conditioning','Chromogenic activation'],
+        ans:2, exp:'Preliminary sham conditioning involves handling and recording control temperatures with no injection prior to the main IV ear-vein product test.' },
       { id:'e3_q18', num:18, type:'mcq', marks:0.5, diff:'Easy', reason:'Direct Recall',
         stem:'Which substance is classified as a fungistatic preservative (inhibitory, not lethal to fungi) rather than a fungicide?',
-        options:['Miconazole','Amphotericin B','Sodium benzoate','Hydrogen peroxide'],
-        ans:2, exp:'Sodium benzoate is listed as a fungistatic agent/preservative, whereas miconazole is a fungicide.' },
+        options:['Miconazole','Sodium benzoate','Amphotericin B','Hydrogen peroxide'],
+        ans:1, exp:'Sodium benzoate is listed as a fungistatic agent/preservative, whereas miconazole is a fungicide.' },
       { id:'e3_q19', num:19, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
         stem:'Which antibiotic is naturally produced by bacteria of the genus Bacillus or Streptomyces and inhibits Gram-positive bacterial cell wall synthesis?',
-        options:['Penicillin G','Griseofulvin','Bacitracin','Cephalosporin'],
-        ans:2, exp:'Bacteria (Streptomyces and Bacillus) produce bacitracin, polymyxin, gentamicin, streptomycin, tetracycline, etc.; fungi produce penicillins, cephalosporins, and griseofulvin.' },
+        options:['Cephalosporin','Penicillin G','Griseofulvin','Bacitracin'],
+        ans:3, exp:'Bacteria (Streptomyces and Bacillus) produce bacitracin, polymyxin, gentamicin, streptomycin, tetracycline, etc.; fungi produce penicillins, cephalosporins, and griseofulvin.' },
       { id:'e3_q20', num:20, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
         stem:'Which 1st-generation parenteral cephalosporin specializes in Gram-positive infections (MSSA and streptococci) such as cellulitis, pneumonia, and endocarditis?',
-        options:['Cefazolin','Cefoxitin','Ceftazidime','Cefepime'],
-        ans:0, exp:'1st-generation cephalosporins include parenteral cefazolin and oral cephalexin/cefadroxil (Gram-positive specialists).' },
+        options:['Cefepime','Ceftazidime','Cefoxitin','Cefazolin'],
+        ans:3, exp:'1st-generation cephalosporins include parenteral cefazolin and oral cephalexin/cefadroxil (Gram-positive specialists).' },
       { id:'e3_q21', num:21, type:'mcq', marks:0.5, diff:'Hard', reason:'Application & Analysis',
         stem:'Among 3rd-generation cephalosporins, which pair provides strong coverage specifically against Pseudomonas aeruginosa?',
-        options:['Ceftriaxone and cefotaxime','Ceftazidime and cefoperazone','Cefaclor and cefoxitin','Cephalexin and cefadroxil'],
-        ans:1, exp:'While ceftriaxone and cefotaxime cover Enterobacterales, H. influenzae, Neisseria, and S. pneumoniae strongly, Pseudomonas aeruginosa is strongly covered by ceftazidime and cefoperazone.' },
+        options:['Cefaclor and cefoxitin','Cephalexin and cefadroxil','Ceftazidime and cefoperazone','Ceftriaxone and cefotaxime'],
+        ans:2, exp:'While ceftriaxone and cefotaxime cover Enterobacterales, H. influenzae, Neisseria, and S. pneumoniae strongly, Pseudomonas aeruginosa is strongly covered by ceftazidime and cefoperazone.' },
       { id:'e3_q22', num:22, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
         stem:'Which aminoglycoside is used as a primary drug against Mycobacterium tuberculosis as well as various Gram-negative bacteria?',
-        options:['Gentamicin','Tobramycin','Streptomycin','Neomycin'],
-        ans:2, exp:'Streptomycin is active against Mycobacterium tuberculosis (primary TB drug) and Gram-negative bacteria/some streptococci.' },
+        options:['Streptomycin','Neomycin','Gentamicin','Tobramycin'],
+        ans:0, exp:'Streptomycin is active against Mycobacterium tuberculosis (primary TB drug) and Gram-negative bacteria/some streptococci.' },
       { id:'e3_q23', num:23, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
         stem:'Clindamycin is a narrow-spectrum 50S inhibitor particularly useful for skin and soft tissue infections (cellulitis, abscesses, impetigo) that acts by preventing:',
-        options:['Peptidoglycan cross-linking','Peptide bond formation and/or translocation of tRNA from A-site to P-site','DNA supercoiling','Folic acid synthesis'],
-        ans:1, exp:'Clindamycin binds the 50S ribosomal subunit to block peptide bond formation and/or A-to-P site tRNA translocation.' },
+        options:['Peptide bond formation and/or translocation of tRNA from A-site to P-site','Folic acid synthesis','Peptidoglycan cross-linking','DNA supercoiling'],
+        ans:0, exp:'Clindamycin binds the 50S ribosomal subunit to block peptide bond formation and/or A-to-P site tRNA translocation.' },
       { id:'e3_q24', num:24, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
         stem:'Which broad-spectrum antimicrobial class includes nitrofurazone (topical wounds) and nitrofurantoin (urinary tract infections)?',
-        options:['Macrolides','Nitrofurans','Monobactams','Polyenes'],
-        ans:1, exp:'Nitrofurans (nitrofurazone, nitrofurantoin) are broad-spectrum agents used for topical wounds and UTIs.' },
+        options:['Macrolides','Monobactams','Nitrofurans','Polyenes'],
+        ans:2, exp:'Nitrofurans (nitrofurazone, nitrofurantoin) are broad-spectrum agents used for topical wounds and UTIs.' },
       { id:'e3_q25', num:25, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
         stem:'Which heavy metal kills fungi and their spores and is widely used in anti-dandruff shampoos?',
-        options:['Silver','Copper','Selenium','Mercury'],
-        ans:2, exp:'Selenium kills fungi and fungal spores (dandruff shampoos); silver is used in wound dressings/creams; copper sulfate kills algae; zinc chloride in mouthwashes; zinc oxide antifungal.' },
+        options:['Mercury','Selenium','Silver','Copper'],
+        ans:1, exp:'Selenium kills fungi and fungal spores (dandruff shampoos); silver is used in wound dressings/creams; copper sulfate kills algae; zinc chloride in mouthwashes; zinc oxide antifungal.' },
       { id:'e3_q26', num:26, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
         stem:'Which disinfectant/preservative class includes triclosan (antibacterial soap additive) and cresols derived from coal tar (Lysol)?',
-        options:['Halogens','Phenols and phenolics','Aldehydes','Quaternary ammonium compounds'],
-        ans:1, exp:'Cresols (Lysol), triclosan, and biphenols belong to phenols and phenolics.' },
+        options:['Phenols and phenolics','Aldehydes','Halogens','Quaternary ammonium compounds'],
+        ans:0, exp:'Cresols (Lysol), triclosan, and biphenols belong to phenols and phenolics.' },
       { id:'e3_q27', num:27, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
         stem:'Which antiviral drug is effective against a wide range of both DNA and RNA viruses (chronic hepatitis C, Influenza A & B), readily crosses the blood-brain barrier, and can be given by aerosol inhalation, orally, or IV?',
-        options:['Acyclovir','Zidovudine','Ribavirin','Idoxuridine'],
-        ans:2, exp:'Ribavirin covers wide DNA/RNA viruses (chronic Hep C, Influenza A & B), crosses the BBB, has a large Vd, and comes in oral, IV, and inhalation forms.' },
+        options:['Zidovudine','Ribavirin','Acyclovir','Idoxuridine'],
+        ans:1, exp:'Ribavirin covers wide DNA/RNA viruses (chronic Hep C, Influenza A & B), crosses the BBB, has a large Vd, and comes in oral, IV, and inhalation forms.' },
       { id:'e3_q28', num:28, type:'mcq', marks:0.5, diff:'Easy', reason:'Direct Recall',
         stem:'How does Amphotericin B selectively kill fungal cells?',
-        options:['By inhibiting bacterial DNA gyrase','By binding ergosterol in fungal cell membranes, causing ion and macromolecule leakage','By blocking viral reverse transcriptase','By inhibiting folic acid synthesis'],
-        ans:1, exp:'Amphotericin B is a selective fungicidal polyene that binds ergosterol, altering membrane permeability and causing cell death.' },
+        options:['By binding ergosterol in fungal cell membranes, causing ion and macromolecule leakage','By inhibiting folic acid synthesis','By blocking viral reverse transcriptase','By inhibiting bacterial DNA gyrase'],
+        ans:0, exp:'Amphotericin B is a selective fungicidal polyene that binds ergosterol, altering membrane permeability and causing cell death.' },
       { id:'e3_q29', num:29, type:'mcq', marks:0.5, diff:'Hard', reason:'Deduction & Inference',
         stem:'Combining erythromycin with lincosamides (such as clindamycin) is an example of:',
-        options:['Synergism by potentiation','Synergism by enhanced penetration','Drug antagonism','β-lactamase protection'],
-        ans:2, exp:'Erythromycin and lincosamides (and fusidic acid + some penicillins) exhibit antimicrobial antagonism when combined.' },
+        options:['Synergism by enhanced penetration','Synergism by potentiation','β-lactamase protection','Drug antagonism'],
+        ans:3, exp:'Erythromycin and lincosamides (and fusidic acid + some penicillins) exhibit antimicrobial antagonism when combined.' },
       { id:'e3_q30', num:30, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
         stem:'Which bacterial resistance mechanism uses specialized membrane proteins (such as the RND family in Gram-negative bacteria) to actively pump antibiotics out of the cell?',
-        options:['Enzymatic inactivation','Efflux pumps','Target-site mutation','Alternate metabolic pathway'],
-        ans:1, exp:'Efflux pumps actively transport antimicrobials out of the bacterial cell, lowering intracellular drug concentration.' },
+        options:['Efflux pumps','Alternate metabolic pathway','Enzymatic inactivation','Target-site mutation'],
+        ans:0, exp:'Efflux pumps actively transport antimicrobials out of the bacterial cell, lowering intracellular drug concentration.' },
 
       // 15 T/F × 1 = 15
       { id:'e3_q31', num:31, type:'tf', marks:1, diff:'Easy', reason:'Direct Recall',
@@ -3299,6 +3302,22 @@ function exportCollectionPdf(kind) {
 /* ============================================================================
    10. INITIALIZATION
    ============================================================================ */
+
+// Smart Home Button Detection: shows ONLY inside unified PWA repo
+(function detectUnifiedHost() {
+  try {
+    if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+      fetch('./courses.js', { method: 'HEAD', cache: 'no-store' })
+        .then(function(res) {
+          if (res && res.ok) {
+            var btn = document.getElementById('homeBackBtn');
+            if (btn) btn.style.display = 'inline-flex';
+          }
+        }).catch(function() {});
+    }
+  } catch (e) {}
+})();
+
 window.addEventListener('DOMContentLoaded', () => {
   const restored = loadState();
   updateTopUI();
